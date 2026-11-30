@@ -68,7 +68,7 @@ jobs:
       - name: Page history
         run: |
           mkdir -p data
-          go run github.com/tannevaled/hextra/cmd/pagehistory@v0.21.0 > data/pagehistory.json
+          "$(go -C "${{ github.workspace }}/tools/pagehistory" tool -n github.com/tannevaled/hextra/cmd/pagehistory)" > data/pagehistory.json
 
       # --panicOnWarning: a deprecated setting or a template warning fails the
       # build rather than scrolling by. A broken {{< relref >}} is an error.
@@ -130,7 +130,7 @@ jobs:
           token="${RUNNER_TEMP}/linkcheck-token"
           trap 'rm -f "${token}"' EXIT
           printf '%s' '${{ github.token }}' > "${token}"
-          go run github.com/go-fleettools/fleettools/cmd/linkcheck@v0.74.0 \
+          "$(go -C "${{ github.workspace }}/tools/linkcheck" tool -n github.com/go-fleettools/fleettools/cmd/linkcheck)" \
             --token-file "${token}" \
             content/ README.md
 
